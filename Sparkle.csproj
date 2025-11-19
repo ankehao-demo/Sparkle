@@ -1,244 +1,48 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{D14F7206-E076-4D5B-919C-64E027F5D19B}</ProjectGuid>
     <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ApplicationIcon>Washing Icon Sparkle Program.ico</ApplicationIcon>
     <RootNamespace>Sparkle</RootNamespace>
     <AssemblyName>Sparkle</AssemblyName>
-    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
-    <Deterministic>true</Deterministic>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup>
-    <ApplicationIcon>Washing Icon Sparkle Program.ico</ApplicationIcon>
-  </PropertyGroup>
+
   <ItemGroup>
-    <Reference Include="Guna.UI2, Version=2.0.4.7, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
-      <HintPath>packages\Guna.UI2.WinForms.2.0.4.7\lib\net472\Guna.UI2.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Design" />
-    <Reference Include="System.Management" />
-    <Reference Include="System.Web" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Deployment" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Net.Http" />
-    <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml" />
+    <PackageReference Include="Guna.UI2.WinForms" Version="2.0.4.7" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
   </ItemGroup>
+
   <ItemGroup>
-    <Compile Include="FormMainScreenSparkleProgram.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormMainScreenSparkleProgram.Designer.cs">
-      <DependentUpon>FormMainScreenSparkleProgram.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Program.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SparkleLoginScreen.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="SparkleLoginScreen.Designer.cs">
-      <DependentUpon>SparkleLoginScreen.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlClients.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlClients.Designer.cs">
-      <DependentUpon>UserControlClients.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlClientsList.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlClientsList.Designer.cs">
-      <DependentUpon>UserControlClientsList.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlNewOrderSparkle.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlNewOrderSparkle.Designer.cs">
-      <DependentUpon>UserControlNewOrderSparkle.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlRemoveOrUpdateClients.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlRemoveOrUpdateClients.Designer.cs">
-      <DependentUpon>UserControlRemoveOrUpdateClients.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlRemoveOrUpdateUsers.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlRemoveOrUpdateUsers.Designer.cs">
-      <DependentUpon>UserControlRemoveOrUpdateUsers.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlShowAllOrdersCarAndCarpet.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlShowAllOrdersCarAndCarpet.Designer.cs">
-      <DependentUpon>UserControlShowAllOrdersCarAndCarpet.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlUsers.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlUsers.Designer.cs">
-      <DependentUpon>UserControlUsers.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlHistoryLoginSparkle.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControlHistoryLoginSparkle.Designer.cs">
-      <DependentUpon>UserControlHistoryLoginSparkle.cs</DependentUpon>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControUsersList.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="User Controls Sparkle\UserControUsersList.Designer.cs">
-      <DependentUpon>UserControUsersList.cs</DependentUpon>
-    </Compile>
-    <EmbeddedResource Include="FormMainScreenSparkleProgram.resx">
-      <DependentUpon>FormMainScreenSparkleProgram.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="SparkleLoginScreen.resx">
-      <DependentUpon>SparkleLoginScreen.cs</DependentUpon>
+    <Compile Update="Properties\Settings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <EmbeddedResource Include="User Controls Sparkle\UserControlClients.resx">
-      <DependentUpon>UserControlClients.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User Controls Sparkle\UserControlClientsList.resx">
-      <DependentUpon>UserControlClientsList.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User Controls Sparkle\UserControlNewOrderSparkle.resx">
-      <DependentUpon>UserControlNewOrderSparkle.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User Controls Sparkle\UserControlRemoveOrUpdateClients.resx">
-      <DependentUpon>UserControlRemoveOrUpdateClients.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User Controls Sparkle\UserControlRemoveOrUpdateUsers.resx">
-      <DependentUpon>UserControlRemoveOrUpdateUsers.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User Controls Sparkle\UserControlShowAllOrdersCarAndCarpet.resx">
-      <DependentUpon>UserControlShowAllOrdersCarAndCarpet.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User Controls Sparkle\UserControlUsers.resx">
-      <DependentUpon>UserControlUsers.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User Controls Sparkle\UserControlHistoryLoginSparkle.resx">
-      <DependentUpon>UserControlHistoryLoginSparkle.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="User Controls Sparkle\UserControUsersList.resx">
-      <DependentUpon>UserControUsersList.cs</DependentUpon>
-    </EmbeddedResource>
-    <None Include="packages.config" />
-    <None Include="Properties\Settings.settings">
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
   </ItemGroup>
-  <ItemGroup>
-    <None Include="App.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Main Background Image Sparkle.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Main Screen Sparkle Login2.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\person.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\user %281%29.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\lock.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\enter.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Finial Edit the background image Login Screen.png" />
-    <None Include="Resources\Logo Sparkle.png" />
-    <None Include="Resources\close.png" />
-    <None Include="Resources\client.png" />
-    <None Include="Resources\New Client .png" />
-    <None Include="Resources\add Client.png" />
-    <None Include="Resources\add Client Black.png" />
-    <None Include="Resources\One client .png" />
-    <None Include="Resources\List Clients.png" />
-    <None Include="Resources\Search.png" />
-    <None Include="Resources\user Image .png" />
-    <None Include="Resources\Background Sparkle Users.png" />
-    <None Include="Resources\group Users.png" />
-    <None Include="Resources\Remove User Icon.png" />
-    <None Include="Resources\updated.png" />
-    <None Include="Resources\updated1.png" />
-    <None Include="Resources\remove user.png" />
-    <None Include="Resources\List Users Image.png" />
-    <None Include="Resources\List Users Image 2.png" />
-    <None Include="Resources\Carpet prayer.png" />
-    <None Include="Resources\Order Icon .png" />
-    <None Include="Resources\Order Image .png" />
-    <None Include="Resources\checklist New Order .png" />
-    <None Include="Resources\reset Bold.png" />
-    <None Include="Resources\reset Original.png" />
-    <None Include="Resources\completed Order.png" />
-    <None Include="Resources\Final Bill Sparkle Order.png" />
-    <None Include="Resources\Background Image Form Finial Bill Orders .png" />
-    <None Include="Resources\Blue Illustrative Cleaning Service Magnet 1.png" />
-    <None Include="Resources\Access Denied! Sparkle.png" />
-    <None Include="Resources\History Log.png" />
-    <None Include="Resources\remove Icon.png" />
-    <None Include="Resources\Show Information.png" />
-    <None Include="Resources\history Login Users.png" />
-    <None Include="Resources\eye show.gif" />
-    <None Include="Resources\eye show gif Image.gif" />
-    <None Include="Resources\eye hide image .png" />
-    <None Include="Resources\Sparkle Welcome Screen Updated.png" />
-    <None Include="Resources\Update And Remove.gif" />
-    <Content Include="Washing Icon Sparkle Program.ico" />
-  </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
 </Project>
